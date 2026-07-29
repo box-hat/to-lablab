@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <div class="scene-layers" aria-hidden="true">
+      <div class="twinkles" id="twinkles"></div>
+      <div class="float-field" id="floatField"></div>
+      <div class="fireworks-layer" id="fireworksLayer"></div>
+      <div class="sparkle-layer" id="sparkleLayer"></div>
+      <div class="heart-layer" id="heartLayer"></div>
+      <div class="room-dim" id="roomDim"></div>
+    </div>
+
+    <section class="lock-screen" id="lockScreen" aria-label="Birthday surprise lock screen">
+      <div class="lock-card glass-card">
+        <div class="calculator-shell">
+          <div class="calculator-display">
+            <p class="eyebrow">Smile please🥰🥰🥰</p>
+            <h1>&hearts; Smile Before You Enter🥰 &hearts;</h1>
+            <p class="lock-subtitle">This surprise is only for the birthday girl.</p>
+            <form id="unlockForm" class="unlock-form" autocomplete="off">
+              <label for="birthdayCode">Enter your birthdate lablab(MMDDYYYY)</label>
+              <input id="birthdayCode" name="birthdayCode" type="password" inputmode="numeric" value="" autocomplete="new-password" spellcheck="false" aria-label="Birthday code">
+
+              <button type="submit" class="primary-button">Unlock the magic</button>
+            </form>
+          </div>
+
+          <div class="calculator-keypad" aria-hidden="true">
+            <span class="calc-key">1</span>
+            <span class="calc-key">2</span>
+            <span class="calc-key">3</span>
+            <span class="calc-key">4</span>
+            <span class="calc-key">5</span>
+            <span class="calc-key">6</span>
+            <span class="calc-key">7</span>
+            <span class="calc-key">8</span>
+            <span class="calc-key">9</span>
+            <span class="calc-key calc-ghost">⌫</span>
+            <span class="calc-key">0</span>
+            <span class="calc-key calc-ghost">OK</span>
+          </div>
+        </div>
+
+        <div class="lock-feedback hidden" id="lockFeedback" role="status" aria-live="polite">
+          <div class="lock-feedback-title" id="lockFeedbackTitle">Oops! That's not your birthday.</div>
+          <div class="lock-feedback-copy" id="lockFeedbackCopy">Stitch says: try again, cutie.</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="app-main hidden" id="home">
+      <header class="hero glass-card">
+        <div class="hero-copy">
+          <p class="eyebrow">A magical moment made just for you</p>
+          <h2 class="hero-title" id="heroTitle">HAPPY BIRTHDAY <br><span><br> My Love²🤗🤗🤗🥰🥰🥰😘😘</span></h2>
+          <p class="hero-message">
+            I hope today becomes one of the happiest days of your life.
+          </p>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Premium birthday experience</span>
+        </div>
+        <div class="hero-note hidden" id="favoriteFoodNote"></div>
+      </header>
+
+      <section class="name-card glass-card" aria-label="Birthday name card">
+        <div class="name-card-label">Celebrating</div>
+        <div class="name-card-name">Yljen   Balaba</div>
+        <div class="name-card-subtitle">A golden moment, made soft and elegant.</div>
+      </section>
+
+      <section class="carousel-card glass-card" aria-label="Photo and video carousel">
+        <div class="section-heading center">
+          <p class="eyebrow">Memories</p>
+          <h3>My Baby</h3>
+        </div>
+
+        <div class="media-carousel">
+          <button type="button" class="carousel-nav carousel-prev" id="carouselPrev" aria-label="Previous memory">‹</button>
+          <div class="carousel-viewport" id="carouselViewport" tabindex="0">
+            <div class="carousel-track" id="carouselTrack"></div>
+          </div>
+          <button type="button" class="carousel-nav carousel-next" id="carouselNext" aria-label="Next memory">›</button>
+        </div>
+
+        <div class="carousel-footer">
+          <div class="carousel-caption" id="carouselCaption">my Baby</div>
+          <div class="carousel-counter" id="carouselCounter">1 / 2</div>
+          <div class="carousel-dots" id="carouselDots" aria-label="Carousel navigation"></div>
+        </div>
+      </section>
+
+      <section class="cake-card glass-card" aria-label="Birthday cake section">
+        <div class="wish-video-wrap" aria-label="Birthday video">
+          <video class="wish-video" src="cake-message%20.mp4" loop playsinline preload="metadata"></video>
+        </div>
+
+        <div class="section-heading center">
+          <p class="eyebrow">Make a wish</p>
+          <h3>Click the cake or candles</h3>
+        </div>
+
+        <button type="button" class="cake-button" id="cakeButton" aria-label="Birthday cake">
+          <span class="cake-caption">Make a wish, my love.</span>
+          <span class="cake-scene">
+            <span class="cake-glow"></span>
+            <span class="candles" id="candles">
+              <span class="candle" data-index="0"><span class="flame"></span></span>
+              <span class="candle" data-index="1"><span class="flame"></span></span>
+              <span class="candle" data-index="2"><span class="flame"></span></span>
+              <span class="candle" data-index="3"><span class="flame"></span></span>
+              <span class="candle" data-index="4"><span class="flame"></span></span>
+            </span>
+            <span class="cake cake-top"></span>
+            <span class="cake cake-middle"></span>
+            <span class="cake cake-bottom"></span>
+            <span class="cake-plate"></span>
+          </span>
+        </button>
+
+        <div class="cake-message hidden" id="cakeMessage" aria-live="polite">
+          May every wish you made today come true. I will always be here cheering for you. &hearts;
+        </div>
+      </section>
+
+      <section class="stitch-card glass-card" aria-label="Stitch character">
+        <div class="stitch-avatar" id="stitchWidget" data-action="idle">
+          <div class="stitch-orb">
+            <img src="icegif-1394.gif" alt="Animated greeting gif">
+          </div>
+          <div class="stitch-bubble" id="stitchBubble">Happy Birthday!</div>
+        </div>
+      </section>
+
+      <section class="envelope-card glass-card" aria-label="Birthday letter">
+        <div class="section-heading">
+          <p class="eyebrow">A letter from my heart</p>
+          <h3>Open the envelope</h3>
+        </div>
+
+        <button type="button" class="envelope-shell" id="envelopeCard" aria-label="Open birthday letter">
+          <span class="envelope-back"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-label">For You &hearts;</span>
+          <span class="letter-sheet" id="letterPaper">
+            <span class="letter-heading">To my brightest star,</span>
+            <div class="letter-scroll" id="letterScroll">
+              <span class="letter-copy" id="letterCopy"></span>
+            </div>
+          </span>
+        </button>
+      </section>
+
+      <footer class="footer">
+        Made with all my love &hearts; By Elger
+      </footer>
+    </main>
+
+    <div class="lightbox hidden" id="lightboxOverlay" aria-hidden="true">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+      <div class="lightbox-panel">
+        <div class="lightbox-image">
+          <img id="lightboxImage" alt="Birthday greeting image">
+        </div>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+    </div>
+
+    <div class="food-modal hidden" id="foodModal" role="dialog" aria-modal="true" aria-labelledby="foodModalTitle">
+      <div class="food-modal-card glass-card">
+        <p class="eyebrow">Quick little question</p>
+        <h3 id="foodModalTitle">What is your favorite food?</h3>
+        <p class="food-modal-copy">Pick one so the surprise can feel even more personal.</p>
+        <div class="food-options" id="foodOptions">
+          <button type="button" class="food-option" data-food="ADOBO" data-langga="false">ADOBO</button>
+          <button type="button" class="food-option" data-food="LANGGA" data-langga="true">LANGGA</button>
+          <button type="button" class="food-option" data-food="LANGGA" data-langga="true">LANGGA</button>
+          <button type="button" class="food-option" data-food="LANGGA" data-langga="true">LANGGA</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="choice-sequence" id="choiceSequenceModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="choice-sequence-card glass-card">
+        <div class="choice-sequence-message" id="choiceSequenceMessage">AHA! You Choose Langga🥰</div>
+        <div class="choice-sequence-otw hidden" id="choiceSequenceOtwText">OTW</div>
+        <div class="choice-sequence-track" aria-hidden="true">
+          <img
+            class="choice-sequence-gif"
+            id="choiceSequenceGif"
+            src="https://media.tenor.com/qs7Xd9rvjnsAAAAM/kiss-blow-kiss.gif"
+            alt="Cute kiss gif"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
